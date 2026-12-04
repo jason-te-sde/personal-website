@@ -103,6 +103,26 @@ export const projects: Project[] = [
     visual: { kind: "diagram", id: "quarry" },
   },
   {
+    slug: "weir",
+    name: "weir",
+    status: "featured",
+    oneLiner: "A payments stream that gives the same answer after a crash.",
+    blurb:
+      "Real-time risk features and settlement reconciliation for payment events on Kafka and Apache Flink (PyFlink): 1-hour and 24-hour features per account, four rules that approve, review or decline, and event-time timers that match each authorization to its settlement. The rules are pure functions the Flink job only wraps, so a pure-Python reference runs the same code.",
+    bullets: [
+      "With the TaskManager killed three times in CI and ten times in the first weekly soak, the **exactly-once** output still equals the reference **byte for byte**: no event missing, none twice.",
+      "An independent **PySpark backfill** agrees with the stream, every difference a late event; **six injected flaws** are each caught in CI.",
+      "Found **three defects**, each written up as an ADR, among them PyFlink timers missing from checkpoints: events lost in 4 of 5 crash runs before the fix, none in 10 after.",
+      "Committed p99 **3.2 s** at a 1 s checkpoint interval, a median **29.5 s** from a kill to deciding new input, and **2.9×** throughput from parallelism 1 to 4.",
+    ],
+    headlineStat: "exactly-once p99 3.2 s",
+    headlineSource: "https://github.com/jason-te-sde/weir/blob/v0.1.0/README.md#L82",
+    meta: "v0.1.0 · MIT",
+    logos: ["python", "apachekafka", "apacheflink", "apachespark", "rocksdb", "docker"],
+    links: { github: "https://github.com/jason-te-sde/weir" },
+    visual: { kind: "diagram", id: "weir" },
+  },
+  {
     slug: "arxiv-research-agent",
     name: "arxiv-research-agent",
     status: "featured",
