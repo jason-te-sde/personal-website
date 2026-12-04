@@ -32,4 +32,5 @@ export const LOGO_LABEL: Record<string, string> = {
   cplusplus: "C++", cmake: "CMake", scikitlearn: "scikit-learn", mlflow: "MLflow",
   apachearrow: "Arrow", apacheparquet: "Parquet", duckdb: "DuckDB",
   socketdotio: "Socket.IO", prisma: "Prisma", latex: "LaTeX",
+  apacheflink: "Flink", apachespark: "Spark",
 };

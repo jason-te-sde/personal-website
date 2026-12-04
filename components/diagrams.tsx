@@ -1,6 +1,6 @@
 /**
  * Authored architecture diagrams. keel, EHR, PipeCI, cairn, nano-claude-code, the job queue, shale, quarry, the arXiv agent,
- * TimeSeriesGuard, CollabDocs and jd-resume-tailor have no GUI to screenshot,
+ * TimeSeriesGuard, CollabDocs, jd-resume-tailor and weir have no GUI to screenshot,
  * so these draw the real shape of each system instead of faking app shots.
  * Note every <path> sets fill="none" — the parent <g> carries a fill, and an
  * L-shaped path without it renders as a filled triangle.
@@ -572,6 +572,66 @@ export function TailorDiagram() {
   );
 }
 
+export function WeirDiagram() {
+  const ops: [string, number, number][] = [
+    ["validate", 92, 40],
+    ["account", 146, 40],
+    ["recon", 200, 36],
+  ];
+  const topics = ["weir.decisions", "weir.recon", "weir.late", "weir.dlq"];
+  return (
+    <svg
+      viewBox="0 0 380 150"
+      className="w-full"
+      role="img"
+      aria-label="Payment events in a four-partition Kafka topic flow through a PyFlink job: validate, then per-account features and four rules, then settlement reconciliation by event-time timers, with RocksDB checkpoints. Transactional sinks write four output topics. The TaskManager is killed three times in CI and ten times in the weekly soak, and the read_committed output must equal a pure-Python reference byte for byte, while a PySpark backfill recomputes it independently"
+    >
+      <g fontFamily="'JetBrains Mono',monospace" fontSize="8">
+        <rect x="4" y="20" width="64" height="44" rx="5" fill="rgba(255,255,255,.04)" stroke="#3f3f46" />
+        <text x="36" y="34" textAnchor="middle" fill="#e4e4e7" fontWeight="700">Kafka</text>
+        <text x="36" y="46" textAnchor="middle" fill="#71717a" fontSize="7">weir.events</text>
+        <text x="36" y="56" textAnchor="middle" fill="#52525b" fontSize="6.5">4 partitions</text>
+        <path fill="none" d="M70 42 H82" stroke="#52525b" markerEnd="url(#ar)" />
+
+        <rect x="86" y="8" width="156" height="86" rx="5" fill="rgba(168,85,247,.16)" stroke="#A855F7" />
+        <text x="164" y="22" textAnchor="middle" fill="#e4e4e7" fontWeight="700">Flink job (PyFlink)</text>
+        {ops.map(([name, x, w]) => (
+          <g key={name}>
+            <rect x={x} y="30" width={w} height="18" rx="3" fill="rgba(255,255,255,.04)" stroke="#8E2DE2" />
+            <text x={x + w / 2} y="42" textAnchor="middle" fill="#e4e4e7" fontSize="7">{name}</text>
+          </g>
+        ))}
+        <path fill="none" d="M133 39 H144" stroke="#52525b" markerEnd="url(#ar)" />
+        <path fill="none" d="M187 39 H198" stroke="#52525b" markerEnd="url(#ar)" />
+        <text x="164" y="62" textAnchor="middle" fill="#71717a" fontSize="6.5">1h + 24h features · 4 rules</text>
+        <text x="164" y="73" textAnchor="middle" fill="#71717a" fontSize="6.5">settlement matched by timer</text>
+        <text x="164" y="86" textAnchor="middle" fill="#A855F7" fontSize="7">RocksDB checkpoints</text>
+
+        <text x="324" y="12" textAnchor="middle" fill="#A855F7" fontSize="6.5">transactional sinks</text>
+        {topics.map((t, i) => (
+          <g key={t}>
+            <path fill="none" d={`M244 ${25 + i * 18} H268`} stroke="#52525b" markerEnd="url(#ar)" />
+            <rect x="272" y={18 + i * 18} width="104" height="14" rx="3" fill="rgba(168,85,247,.10)" stroke="#8E2DE2" />
+            <text x="324" y={28 + i * 18} textAnchor="middle" fill="#e4e4e7" fontSize="7">{t}</text>
+          </g>
+        ))}
+
+        <rect x="4" y="70" width="72" height="34" rx="5" fill="rgba(251,191,36,.06)" stroke="#fbbf24" strokeDasharray="3 3" />
+        <text x="40" y="81" textAnchor="middle" fill="#fcd34d" fontSize="7">TaskManager</text>
+        <text x="40" y="91.5" textAnchor="middle" fill="#71717a" fontSize="6.5">killed 3× in CI,</text>
+        <text x="40" y="100.5" textAnchor="middle" fill="#71717a" fontSize="6.5">10× in the soak</text>
+        <path fill="none" d="M78 87 H83" stroke="#fbbf24" strokeDasharray="2 2" />
+
+        <path fill="none" d="M324 92 V108" stroke="#52525b" markerEnd="url(#ar)" />
+        <rect x="4" y="112" width="372" height="34" rx="5" fill="rgba(52,211,153,.08)" stroke="#34d399" strokeDasharray="3 3" />
+        <text x="190" y="126" textAnchor="middle" fill="#a7f3d0">read_committed output == pure-Python reference, byte for byte</text>
+        <text x="190" y="138" textAnchor="middle" fill="#71717a" fontSize="7">and a PySpark backfill agrees: every difference is a late event</text>
+      </g>
+      <Arrows />
+    </svg>
+  );
+}
+
 export const DIAGRAMS = {
   ehr: EhrDiagram,
   pipeci: PipeCiDiagram,
@@ -585,4 +645,5 @@ export const DIAGRAMS = {
   quarry: QuarryDiagram,
   collabdocs: CollabDocsDiagram,
   tailor: TailorDiagram,
+  weir: WeirDiagram,
 } as const;
